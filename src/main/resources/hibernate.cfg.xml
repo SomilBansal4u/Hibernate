@@ -1,0 +1,34 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <!-- JDBC connection -->
+        <property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="connection.url">jdbc:mysql://localhost:3306/dbtest1?createDatabaseIfNotExist=true&amp;useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC</property>
+        <!-- username/password are injected from the DB_USER and DB_PASSWORD
+             environment variables by HibernateUtil, so no credentials live
+             in this file. -->
+
+
+        <!-- SQL dialect -->
+        <property name="dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Built-in connection pool (development only) -->
+        <property name="connection.pool_size">10</property>
+
+        <!-- Session bound to the current thread -->
+        <property name="current_session_context_class">thread</property>
+
+        <!-- Echo generated SQL to stdout -->
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+
+        <!-- Schema handling: validate | update | create | create-drop -->
+        <property name="hbm2ddl.auto">update</property>
+
+        <!-- Annotated entity classes -->
+        <mapping class="h.i.b.Student"/>
+    </session-factory>
+</hibernate-configuration>

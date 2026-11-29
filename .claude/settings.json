@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(git fetch origin)",
+      "PowerShell(git ls-tree -r --name-only origin/main)"
+    ]
+  }
+}
